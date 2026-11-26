@@ -7,8 +7,8 @@ type Column = z.infer<typeof Column>
 
 interface TableProps {
   rows: unknown[]
-  columns?: Column[] | null
-  caption?: string
+  columns?: Column[] | null | undefined
+  caption?: string | undefined
 }
 
 export const Table = defineComponent({
@@ -23,20 +23,30 @@ export const Table = defineComponent({
   component: ({ props, h, renderNode }: ComponentRenderProps<TableProps>) => {
     const rows = (props.rows ?? []).filter((row): row is Record<string, unknown> => typeof row === 'object' && row !== null)
     const columns: Column[] = props.columns ?? Object.keys(rows[0] ?? {}).map((key) => ({ key, label: key }))
-    return h.div([h.Class('nui-table-wrap')], [
-      h.table([h.Class('nui-table')], [
-        props.caption ? h.caption([], [props.caption]) : h.empty,
-        h.thead([], [h.tr([], columns.map((column) => h.keyed('th')(column.key, [h.Scope('col')], [column.label])))]),
-        h.tbody(
-          [],
+    return h.div.class('nui-table-wrap').children(
+      h.table.class('nui-table').children(
+        props.caption ? h.caption(props.caption) : null,
+        h.thead.children(
+          h.tr.children(columns.map((column) => h.th.key(column.key).attr('scope', 'col').children(column.label))),
+        ),
+        h.tbody.children(
           rows.length === 0
-            ? [h.tr([], [h.td([h.Colspan(Math.max(1, columns.length)), h.Class('nui-table-empty')], ['No data'])])]
+            ? [
+                h.tr.children(
+                  h.td
+                    .class('nui-table-empty')
+                    .attr('colspan', String(Math.max(1, columns.length)))
+                    .children('No data'),
+                ),
+              ]
             : rows.map((row, index) =>
-                h.keyed('tr')(index, [], columns.map((column) => h.keyed('td')(column.key, [], asChildren(renderNode(row[column.key]))))),
+                h.tr
+                  .key(String(index))
+                  .children(columns.map((column) => h.td.key(column.key).children(asChildren(renderNode(row[column.key]))))),
               ),
         ),
-      ]),
-    ])
+      ),
+    )
   },
 })
 
@@ -65,20 +75,26 @@ export const Tabs = defineComponent({
     })
     const field = stateField<string>(props.name, props.value, 'Tabs')
     const active = tabs.find((tab) => tab.label === field.value) ?? tabs[0]
-    return h.div([h.Class('nui-tabs')], [
-      h.div(
-        [h.Class('nui-tabs-list'), h.Role('tablist')],
-        tabs.map((tab) =>
-          h.keyed('button')(tab.label, [
-            h.Type('button'),
-            h.Role('tab'),
-            h.AriaSelected(tab === active),
-            h.OnClick(field.setValue(tab.label)),
-          ], [tab.label]),
+    return h.div.class('nui-tabs').children(
+      h.div
+        .class('nui-tabs-list')
+        .attr('role', 'tablist')
+        .children(
+          tabs.map((tab) =>
+            h.button
+              .key(tab.label)
+              .attrs({ type: 'button', role: 'tab', 'aria-selected': String(tab === active) })
+              .on('click', field.setValue(tab.label))
+              .children(tab.label),
+          ),
         ),
-      ),
-      active ? h.div([h.Class('nui-tabs-panel'), h.Role('tabpanel')], asChildren(renderNode(active.children ?? []))) : h.empty,
-    ])
+      active
+        ? h.div
+            .class('nui-tabs-panel')
+            .attr('role', 'tabpanel')
+            .children(asChildren(renderNode(active.children ?? [])))
+        : null,
+    )
   },
 })
 
@@ -88,10 +104,10 @@ export const ItemList = defineComponent({
   props: z.object({ items: z.array(z.string()).default([]) }),
   component: ({ props, h, isQueryLoading }: ComponentRenderProps<{ items: string[] | null | undefined }>) => {
     const items = props.items ?? []
-    return h.div([], [
-      isQueryLoading ? h.p([h.Class('loading')], ['Loading…']) : h.empty,
-      items.length === 0 && !isQueryLoading ? h.p([h.Class('loading')], ['No items yet.']) : h.empty,
-      h.ul([], items.map((item, index) => h.keyed('li')(index, [], [item]))),
-    ])
+    return h.div.children(
+      isQueryLoading && h.p.class('loading').children('Loading…'),
+      items.length === 0 && !isQueryLoading && h.p.class('loading').children('No items yet.'),
+      h.ul.children(items.map((item, index) => h.li.key(String(index)).children(item))),
+    )
   },
 })

@@ -9,7 +9,7 @@ export const Heading = defineComponent({
   component: ({ props, h }: ComponentRenderProps<{ text: string; level: number }>) => {
     const level = Math.min(4, Math.max(1, Math.round(props.level)))
     const tag = level === 1 ? h.h1 : level === 2 ? h.h2 : level === 3 ? h.h3 : h.h4
-    return tag([h.Class('heading')], [props.text])
+    return tag.class('heading').children(props.text)
   },
 })
 
@@ -17,7 +17,7 @@ export const Paragraph = defineComponent({
   name: 'Paragraph',
   description: 'A paragraph of text.',
   props: z.object({ text: z.string() }),
-  component: ({ props, h }: ComponentRenderProps<{ text: string }>) => h.p([h.Class('paragraph')], [props.text]),
+  component: ({ props, h }: ComponentRenderProps<{ text: string }>) => h.p.class('paragraph').children(props.text),
 })
 
 const TONES = ['default', 'muted', ...COLORS] as const
@@ -40,15 +40,14 @@ export const Text = defineComponent({
     bold: z.boolean().default(false),
   }),
   component: ({ props, h }: ComponentRenderProps<TextProps>) =>
-    h.span(
-      [
-        h.Class('text'),
-        h.DataAttribute('tone', props.tone),
-        ...(props.strike ? [h.DataAttribute('strike', 'true')] : []),
-        ...(props.bold ? [h.DataAttribute('bold', 'true')] : []),
-      ],
-      [String(props.text ?? '')],
-    ),
+    h.span
+      .class('text')
+      .attrs({
+        'data-tone': props.tone,
+        'data-strike': props.strike ? 'true' : undefined,
+        'data-bold': props.bold ? 'true' : undefined,
+      })
+      .children(String(props.text ?? '')),
 })
 
 const BADGE_VARIANTS = ['solid', 'outline', 'soft', 'subtle'] as const
@@ -65,22 +64,17 @@ export const Badge = defineComponent({
   description: 'A small status or category label, after Nuxt UI Badge. `variant`: solid|outline|soft|subtle. `size`: xs|sm|md|lg|xl.',
   props: z.object({ label: z.string(), color: color(), variant: z.enum(BADGE_VARIANTS).default('solid'), size: size() }),
   component: ({ props, h }: ComponentRenderProps<BadgeProps>) =>
-    h.span(
-      [
-        h.Class('nui-badge'),
-        h.DataAttribute('color', props.color),
-        h.DataAttribute('variant', props.variant),
-        h.DataAttribute('size', props.size),
-      ],
-      [String(props.label ?? '')],
-    ),
+    h.span
+      .class('nui-badge')
+      .attrs({ 'data-color': props.color, 'data-variant': props.variant, 'data-size': props.size })
+      .children(String(props.label ?? '')),
 })
 
 const ALERT_VARIANTS = ['solid', 'outline', 'soft', 'subtle'] as const
 
 interface AlertProps {
   title: string
-  description?: string
+  description?: string | undefined
   color: Color
   variant: (typeof ALERT_VARIANTS)[number]
 }
@@ -95,15 +89,15 @@ export const Alert = defineComponent({
     variant: z.enum(ALERT_VARIANTS).default('soft'),
   }),
   component: ({ props, h }: ComponentRenderProps<AlertProps>) =>
-    h.div([h.Class('nui-alert'), h.Role('alert'), h.DataAttribute('color', props.color), h.DataAttribute('variant', props.variant)], [
-      h.strong([], [props.title]),
-      props.description ? h.p([], [props.description]) : h.empty,
-    ]),
+    h.div
+      .class('nui-alert')
+      .attrs({ role: 'alert', 'data-color': props.color, 'data-variant': props.variant })
+      .children(h.strong(props.title), props.description ? h.p(props.description) : null),
 })
 
 interface AvatarProps {
   name: string
-  src?: string
+  src?: string | undefined
   size: Size
 }
 
@@ -112,9 +106,14 @@ export const Avatar = defineComponent({
   description: 'A round avatar, after Nuxt UI Avatar. Shows `src` if given, else the initials of `name`.',
   props: z.object({ name: z.string(), src: z.string().optional(), size: size() }),
   component: ({ props, h }: ComponentRenderProps<AvatarProps>) =>
-    h.span([h.Class('nui-avatar'), h.DataAttribute('size', props.size), h.Title(props.name)], [
-      props.src ? h.img([h.Src(props.src), h.Alt(props.name)]) : h.span([h.AriaLabel(props.name)], [initials(props.name)]),
-    ]),
+    h.span
+      .class('nui-avatar')
+      .attrs({ 'data-size': props.size, title: props.name })
+      .children(
+        props.src
+          ? h.img.attrs({ src: props.src, alt: props.name })
+          : h.span.attr('aria-label', props.name).children(initials(props.name)),
+      ),
 })
 
 export const AvatarGroup = defineComponent({
@@ -125,17 +124,17 @@ export const AvatarGroup = defineComponent({
     const items = props.children ?? []
     const shown = items.slice(0, props.max)
     const hidden = items.length - shown.length
-    return h.div([h.Class('nui-avatar-group')], [
-      ...asChildren(renderNode(shown)),
-      hidden > 0 ? h.span([h.Class('nui-avatar'), h.DataAttribute('size', 'md')], [h.span([], [`+${hidden}`])]) : h.empty,
-    ])
+    return h.div.class('nui-avatar-group').children(
+      asChildren(renderNode(shown)),
+      hidden > 0 && h.span.class('nui-avatar').attr('data-size', 'md').children(h.span(`+${hidden}`)),
+    )
   },
 })
 
 interface UserProps {
   name: string
-  description?: string
-  src?: string
+  description?: string | undefined
+  src?: string | undefined
 }
 
 export const User = defineComponent({
@@ -143,22 +142,22 @@ export const User = defineComponent({
   description: 'An avatar with a name and a description line, after Nuxt UI User.',
   props: z.object({ name: z.string(), description: z.string().optional(), src: z.string().optional() }),
   component: ({ props, h }: ComponentRenderProps<UserProps>) =>
-    h.div([h.Class('nui-user')], [
-      h.span([h.Class('nui-avatar'), h.DataAttribute('size', 'md')], [
-        props.src ? h.img([h.Src(props.src), h.Alt(props.name)]) : h.span([], [initials(props.name)]),
-      ]),
-      h.span([h.Class('nui-user-text')], [
-        h.strong([], [props.name]),
-        props.description ? h.small([], [props.description]) : h.empty,
-      ]),
-    ]),
+    h.div.class('nui-user').children(
+      h.span
+        .class('nui-avatar')
+        .attr('data-size', 'md')
+        .children(props.src ? h.img.attrs({ src: props.src, alt: props.name }) : h.span(initials(props.name))),
+      h.span
+        .class('nui-user-text')
+        .children(h.strong(props.name), props.description ? h.small(props.description) : null),
+    ),
 })
 
 export const Kbd = defineComponent({
   name: 'Kbd',
   description: 'A keyboard key, after Nuxt UI Kbd: Kbd("⌘"), Kbd("K").',
   props: z.object({ value: z.string() }),
-  component: ({ props, h }: ComponentRenderProps<{ value: string }>) => h.kbd([h.Class('nui-kbd')], [props.value]),
+  component: ({ props, h }: ComponentRenderProps<{ value: string }>) => h.kbd.class('nui-kbd').children(props.value),
 })
 
 export const Link = defineComponent({
@@ -166,14 +165,17 @@ export const Link = defineComponent({
   description: 'A text link that opens in a new tab.',
   props: z.object({ label: z.string(), href: z.string() }),
   component: ({ props, h }: ComponentRenderProps<{ label: string; href: string }>) =>
-    h.a([h.Class('nui-link'), h.Href(props.href), h.Target('_blank'), h.Rel('noopener noreferrer')], [props.label]),
+    h.a
+      .class('nui-link')
+      .attrs({ href: props.href, target: '_blank', rel: 'noopener noreferrer' })
+      .children(props.label),
 })
 
 interface ProgressProps {
   value: number
   max: number
   color: Color
-  label?: string
+  label?: string | undefined
 }
 
 export const Progress = defineComponent({
@@ -183,13 +185,16 @@ export const Progress = defineComponent({
   component: ({ props, h }: ComponentRenderProps<ProgressProps>) => {
     const max = props.max > 0 ? props.max : 100
     const percent = Math.round((Math.min(max, Math.max(0, Number(props.value) || 0)) / max) * 100)
-    return h.div([h.Class('nui-progress'), h.DataAttribute('color', props.color)], [
-      props.label ? h.div([h.Class('nui-progress-label')], [h.span([], [props.label]), h.span([], [`${percent}%`])]) : h.empty,
-      h.div(
-        [h.Class('nui-progress-track'), h.Role('progressbar'), h.AriaValuenow(percent), h.AriaValuemin(0), h.AriaValuemax(100)],
-        [h.div([h.Class('nui-progress-bar'), h.Style({ width: `${percent}%` })], [])],
-      ),
-    ])
+    return h.div
+      .class('nui-progress')
+      .attr('data-color', props.color)
+      .children(
+        props.label ? h.div.class('nui-progress-label').children(h.span(props.label), h.span(`${percent}%`)) : null,
+        h.div
+          .class('nui-progress-track')
+          .attrs({ role: 'progressbar', 'aria-valuenow': String(percent), 'aria-valuemin': '0', 'aria-valuemax': '100' })
+          .children(h.div.class('nui-progress-bar').style({ width: `${percent}%` })),
+      )
   },
 })
 
@@ -206,17 +211,19 @@ export const Timeline = defineComponent({
   description: 'A vertical list of events, after Nuxt UI Timeline. Items: {title, description?, date?, color?}.',
   props: z.object({ items: z.array(TimelineEntry).default([]) }),
   component: ({ props, h }: ComponentRenderProps<{ items: TimelineEntry[] }>) =>
-    h.ol(
-      [h.Class('nui-timeline')],
+    h.ol.class('nui-timeline').children(
       (props.items ?? []).map((item, index) =>
-        h.keyed('li')(index, [h.DataAttribute('color', item.color ?? 'primary')], [
-          h.span([h.Class('nui-timeline-dot')], []),
-          h.div([], [
-            item.date ? h.small([], [item.date]) : h.empty,
-            h.strong([], [item.title]),
-            item.description ? h.p([], [item.description]) : h.empty,
-          ]),
-        ]),
+        h.li
+          .key(String(index))
+          .attr('data-color', item.color ?? 'primary')
+          .children(
+            h.span.class('nui-timeline-dot'),
+            h.div.children(
+              item.date ? h.small(item.date) : null,
+              h.strong(item.title),
+              item.description ? h.p(item.description) : null,
+            ),
+          ),
       ),
     ),
 })
@@ -226,14 +233,13 @@ export const Stepper = defineComponent({
   description: 'Numbered steps with the `current` one (0-based) highlighted and earlier ones done, after Nuxt UI Stepper.',
   props: z.object({ steps: z.array(z.string()).default([]), current: z.number().default(0) }),
   component: ({ props, h }: ComponentRenderProps<{ steps: string[]; current: number }>) =>
-    h.ol(
-      [h.Class('nui-stepper')],
+    h.ol.class('nui-stepper').children(
       (props.steps ?? []).map((step, index) => {
         const state = index < props.current ? 'done' : index === props.current ? 'current' : 'todo'
-        return h.keyed('li')(index, [h.DataAttribute('state', state), ...(state === 'current' ? [h.AriaCurrent('step')] : [])], [
-          h.span([h.Class('nui-stepper-dot')], [state === 'done' ? '✓' : String(index + 1)]),
-          h.span([], [step]),
-        ])
+        return h.li
+          .key(String(index))
+          .attrs({ 'data-state': state, 'aria-current': state === 'current' ? 'step' : undefined })
+          .children(h.span.class('nui-stepper-dot').children(state === 'done' ? '✓' : String(index + 1)), h.span(step))
       }),
     ),
 })
@@ -244,14 +250,19 @@ export const Breadcrumb = defineComponent({
   props: z.object({ items: z.array(z.string()).default([]) }),
   component: ({ props, h }: ComponentRenderProps<{ items: string[] }>) => {
     const items = props.items ?? []
-    return h.nav([h.Class('nui-breadcrumb'), h.AriaLabel('Breadcrumb')], [
-      h.ol(
-        [],
-        items.map((item, index) =>
-          h.keyed('li')(index, index === items.length - 1 ? [h.AriaCurrent('page')] : [], [item]),
+    return h.nav
+      .class('nui-breadcrumb')
+      .attr('aria-label', 'Breadcrumb')
+      .children(
+        h.ol.children(
+          items.map((item, index) =>
+            h.li
+              .key(String(index))
+              .attr('aria-current', index === items.length - 1 ? 'page' : undefined)
+              .children(item),
+          ),
         ),
-      ),
-    ])
+      )
   },
 })
 
@@ -273,16 +284,20 @@ export const Accordion = defineComponent({
   description: 'Collapsible sections, after Nuxt UI Accordion: Accordion([AccordionItem("Question", [Paragraph("Answer")])]).',
   props: z.object({ items: z.array(AccordionItem.ref).default([]) }),
   component: ({ props, h, renderNode }: ComponentRenderProps<{ items: unknown[] }>) =>
-    h.div(
-      [h.Class('nui-accordion')],
+    h.div.class('nui-accordion').children(
       (props.items ?? []).flatMap((node, index) => {
         const item = subProps<AccordionItemProps>(node)
         if (!item) return []
+        // `open` as an attribute, not the controlled `.open()`, so the user
+        // can still toggle a section the program opened.
         return [
-          h.keyed('details')(index, [h.Open(item.open === true)], [
-            h.summary([], [item.label]),
-            h.div([h.Class('nui-accordion-body')], asChildren(renderNode(item.children ?? []))),
-          ]),
+          h.details
+            .key(String(index))
+            .attr('open', item.open === true ? '' : undefined)
+            .children(
+              h.summary(item.label),
+              h.div.class('nui-accordion-body').children(asChildren(renderNode(item.children ?? []))),
+            ),
         ]
       }),
     ),
@@ -290,7 +305,7 @@ export const Accordion = defineComponent({
 
 interface EmptyProps {
   title: string
-  description?: string
+  description?: string | undefined
   actions: unknown[]
 }
 
@@ -299,9 +314,9 @@ export const Empty = defineComponent({
   description: 'An empty state with a title, optional description, and optional action buttons, after Nuxt UI Empty.',
   props: z.object({ title: z.string(), description: z.string().optional(), actions: children() }),
   component: ({ props, h, renderNode }: ComponentRenderProps<EmptyProps>) =>
-    h.div([h.Class('nui-empty')], [
-      h.strong([], [props.title]),
-      props.description ? h.p([], [props.description]) : h.empty,
-      (props.actions ?? []).length > 0 ? h.div([h.Class('row')], asChildren(renderNode(props.actions))) : h.empty,
-    ]),
+    h.div.class('nui-empty').children(
+      h.strong(props.title),
+      props.description ? h.p(props.description) : null,
+      (props.actions ?? []).length > 0 && h.div.class('row').children(asChildren(renderNode(props.actions))),
+    ),
 })

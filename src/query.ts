@@ -1,41 +1,35 @@
-import { evaluate, type EvaluationContext, type MutationNode, type QueryNode } from '@openuidev/lang-core'
+import { evaluate, type MutationNode, type QueryNode } from '@openuidev/lang-core'
+import { toEvaluationContext, type OpenUIState } from './state.js'
 import * as Store from './store.js'
-import type { Model } from './model.js'
 
-function toEvaluationContext(model: Model): EvaluationContext {
-  return {
-    getState: (name) => Store.get(model.store, name),
-    resolveRef: (name) => model.querySnapshot?.[name] ?? null,
-  }
-}
-
-/** Evaluates every `Query()` statement's tool name, args, defaults, and deps against the current store. Pure. */
-export function buildQueryNodes(model: Model): ReadonlyArray<QueryNode> {
-  const statements = model.parseResult?.queryStatements ?? []
+/** Evaluates every `Query()` statement's tool name, args, defaults and deps against the current store. Pure. */
+export function buildQueryNodes(state: OpenUIState): ReadonlyArray<QueryNode> {
+  const statements = state.parseResult?.queryStatements ?? []
   if (statements.length === 0) return []
-  const ctx = toEvaluationContext(model)
+  const ctx = toEvaluationContext(state)
   return statements.map((statement) => {
     const deps: Record<string, unknown> = {}
     if (statement.deps) {
-      for (const refName of statement.deps) deps[refName] = Store.get(model.store, refName)
+      for (const refName of statement.deps) deps[refName] = Store.get(state.store, refName)
     }
-    return {
+    const node: QueryNode = {
       statementId: statement.statementId,
       toolName: statement.toolAST ? (evaluate(statement.toolAST, ctx) as string) : '',
       args: statement.argsAST ? evaluate(statement.argsAST, ctx) : null,
       defaults: statement.defaultsAST ? evaluate(statement.defaultsAST, ctx) : null,
-      refreshInterval: statement.refreshAST ? (evaluate(statement.refreshAST, ctx) as number) : undefined,
       deps: Object.keys(deps).length > 0 ? deps : undefined,
       complete: statement.complete,
     }
+    if (statement.refreshAST) node.refreshInterval = evaluate(statement.refreshAST, ctx) as number
+    return node
   })
 }
 
 /** Evaluates every `Mutation()` statement's tool name against the current store. Pure. */
-export function buildMutationNodes(model: Model): ReadonlyArray<MutationNode> {
-  const statements = model.parseResult?.mutationStatements ?? []
+export function buildMutationNodes(state: OpenUIState): ReadonlyArray<MutationNode> {
+  const statements = state.parseResult?.mutationStatements ?? []
   if (statements.length === 0) return []
-  const ctx = toEvaluationContext(model)
+  const ctx = toEvaluationContext(state)
   return statements.map((statement) => ({
     statementId: statement.statementId,
     toolName: statement.toolAST ? (evaluate(statement.toolAST, ctx) as string) : '',

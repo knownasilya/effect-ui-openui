@@ -1,28 +1,10 @@
 import { describe, expect, it } from 'vitest'
-import type { ParseResult } from '@openuidev/lang-core'
-import { init, type Model } from '../model.js'
 import { buildMutationNodes, buildQueryNodes } from '../query.js'
-import { testLibrary } from './fixtures.js'
-
-function modelWithParseResult(partial: Partial<ParseResult>, store: Model['store'] = { snapshot: {}, pristineKeys: {} }): Model {
-  const model = init({ library: testLibrary })
-  return {
-    ...model,
-    store,
-    parseResult: {
-      root: null,
-      meta: { incomplete: false, unresolved: [], orphaned: [], statementCount: 0, errors: [] },
-      stateDeclarations: {},
-      queryStatements: [],
-      mutationStatements: [],
-      ...partial,
-    },
-  }
-}
+import { stateWithParseResult } from './fixtures.js'
 
 describe('buildQueryNodes', () => {
   it('evaluates the tool name, args, and declared deps from the current store', () => {
-    const model = modelWithParseResult(
+    const state = stateWithParseResult(
       {
         queryStatements: [
           {
@@ -39,7 +21,7 @@ describe('buildQueryNodes', () => {
       { snapshot: { $page: 2 }, pristineKeys: {} },
     )
 
-    expect(buildQueryNodes(model)).toEqual([
+    expect(buildQueryNodes(state)).toEqual([
       {
         statementId: 'users',
         toolName: 'get_users',
@@ -53,15 +35,15 @@ describe('buildQueryNodes', () => {
   })
 
   it('returns an empty list when there are no Query() statements', () => {
-    expect(buildQueryNodes(modelWithParseResult({}))).toEqual([])
+    expect(buildQueryNodes(stateWithParseResult({}))).toEqual([])
   })
 })
 
 describe('buildMutationNodes', () => {
   it('evaluates the tool name', () => {
-    const model = modelWithParseResult({
+    const state = stateWithParseResult({
       mutationStatements: [{ statementId: 'createItem', toolAST: { k: 'Str', v: 'create_item' }, argsAST: null }],
     })
-    expect(buildMutationNodes(model)).toEqual([{ statementId: 'createItem', toolName: 'create_item' }])
+    expect(buildMutationNodes(state)).toEqual([{ statementId: 'createItem', toolName: 'create_item' }])
   })
 })

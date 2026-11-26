@@ -5,7 +5,7 @@ import * as Forms from './components/forms.js'
 import * as Layout from './components/layout.js'
 
 // Components styled after Nuxt UI (https://ui.nuxt.com): same names and the
-// same color/variant/size vocabulary, rendered as Foldkit views and styled
+// same color/variant/size vocabulary, rendered as Effect UI elements and styled
 // in index.html. Stack, Row, and Grid are plain layout helpers.
 
 const groups = {

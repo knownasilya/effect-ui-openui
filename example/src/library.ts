@@ -5,14 +5,14 @@ export const Heading = defineComponent({
   name: 'Heading',
   description: 'A section heading',
   props: z.object({ text: z.string() }),
-  component: ({ props, h }: ComponentRenderProps<{ text: string }>) => h.h2([], [props.text]),
+  component: ({ props, h }: ComponentRenderProps<{ text: string }>) => h.h2(props.text),
 })
 
 export const Paragraph = defineComponent({
   name: 'Paragraph',
   description: 'A paragraph of text',
   props: z.object({ text: z.string() }),
-  component: ({ props, h }: ComponentRenderProps<{ text: string }>) => h.p([], [props.text]),
+  component: ({ props, h }: ComponentRenderProps<{ text: string }>) => h.p(props.text),
 })
 
 export const Button = defineComponent({
@@ -20,10 +20,9 @@ export const Button = defineComponent({
   description: 'A clickable button. `action` is an Action()/legacy config, fired with the button label as the human-friendly message.',
   props: z.object({ label: z.string(), action: z.unknown().optional() }),
   component: ({ props, h, triggerAction }: ComponentRenderProps<{ label: string; action?: unknown }>) =>
-    h.button(
-      [h.OnClick(triggerAction(props.label, undefined, props.action as ActionConfig | ActionPlan | undefined))],
-      [props.label],
-    ),
+    h.button
+      .on('click', triggerAction(props.label, undefined, props.action as ActionConfig | ActionPlan | undefined))
+      .children(props.label),
 })
 
 export const TextField = defineComponent({
@@ -32,14 +31,13 @@ export const TextField = defineComponent({
   props: z.object({ name: z.string(), label: z.string() }),
   component: ({ props, h, getFieldValue, setFieldValue }: ComponentRenderProps<{ name: string; label: string }>) => {
     const current = getFieldValue(undefined, props.name)
-    return h.label([], [
+    return h.label.children(
       `${props.label} `,
-      h.input([
-        h.Name(props.name),
-        h.Value(typeof current === 'string' ? current : ''),
-        h.OnInput((value) => setFieldValue(undefined, 'TextField', props.name, value, true)),
-      ]),
-    ])
+      h.input
+        .attr('name', props.name)
+        .value(typeof current === 'string' ? current : '')
+        .on('input', ({ value }) => setFieldValue(undefined, 'TextField', props.name, value, true)),
+    )
   },
 })
 
@@ -48,7 +46,7 @@ export const Card = defineComponent({
   description: 'A titled container for other components',
   props: z.object({ title: z.string(), children: z.array(z.unknown()).default([]) }),
   component: ({ props, h, renderNode }: ComponentRenderProps<{ title: string; children: unknown[] }>) =>
-    h.div([h.Class('card')], [h.h3([], [props.title]), ...asChildren(renderNode(props.children))]),
+    h.div.class('card').children(h.h3(props.title), asChildren(renderNode(props.children))),
 })
 
 export const ItemList = defineComponent({
@@ -57,10 +55,10 @@ export const ItemList = defineComponent({
   props: z.object({ items: z.array(z.string()).default([]) }),
   component: ({ props, h, isQueryLoading }: ComponentRenderProps<{ items: string[] | null | undefined }>) => {
     const items = props.items ?? []
-    return h.div([], [
-      isQueryLoading ? h.p([h.Class('loading')], ['Loading…']) : h.empty,
-      h.ul([], items.map((item, index) => h.keyed('li')(index, [], [item]))),
-    ])
+    return h.div.children(
+      isQueryLoading && h.p.class('loading').children('Loading…'),
+      h.ul.children(items.map((item, index) => h.li.key(String(index)).children(item))),
+    )
   },
 })
 

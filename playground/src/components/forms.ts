@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { asChildren, defineComponent, Message, reactive, type ComponentRenderProps } from 'foldkit-openui'
+import { asChildren, defineComponent, reactive, type ComponentRenderProps } from 'foldkit-openui'
 import { action, asAction, color, size, subProps, type Color, type Size } from './shared.js'
 
 const BUTTON_VARIANTS = ['solid', 'outline', 'soft', 'subtle', 'ghost', 'link'] as const
@@ -24,17 +24,11 @@ export const Button = defineComponent({
     size: size(),
   }),
   component: ({ props, h, triggerAction }: ComponentRenderProps<ButtonProps>) =>
-    h.button(
-      [
-        h.Type('button'),
-        h.Class('nui-btn'),
-        h.DataAttribute('color', props.color),
-        h.DataAttribute('variant', props.variant),
-        h.DataAttribute('size', props.size),
-        h.OnClick(triggerAction(props.label, undefined, asAction(props.action))),
-      ],
-      [props.label],
-    ),
+    h.button
+      .class('nui-btn')
+      .attrs({ type: 'button', 'data-color': props.color, 'data-variant': props.variant, 'data-size': props.size })
+      .on('click', triggerAction(props.label, undefined, asAction(props.action)))
+      .children(props.label),
 })
 
 const Rules = z
@@ -52,9 +46,9 @@ const INPUT_TYPES = ['text', 'email', 'password', 'number', 'search', 'url', 'te
 
 interface InputProps {
   name: string
-  placeholder?: string | null
+  placeholder?: string | null | undefined
   type: (typeof INPUT_TYPES)[number]
-  rules?: Rules | null
+  rules?: Rules | null | undefined
   value?: unknown
   action?: unknown
 }
@@ -75,28 +69,29 @@ export const Input = defineComponent({
     const field = stateField<string | number>(props.name, props.value, 'Input')
     const enterAction = asAction(props.action)
     const rules = props.rules ?? {}
-    return h.input([
-      h.Class('nui-input'),
-      h.Name(props.name),
-      h.Type(props.type),
-      h.Value(field.value === undefined || field.value === null ? '' : String(field.value)),
-      ...(props.placeholder ? [h.Placeholder(props.placeholder)] : []),
-      ...(rules.required ? [h.Required(true)] : []),
-      ...(rules.minLength !== undefined ? [h.Minlength(rules.minLength)] : []),
-      ...(rules.maxLength !== undefined ? [h.Maxlength(rules.maxLength)] : []),
-      ...(rules.min !== undefined ? [h.Min(String(rules.min))] : []),
-      ...(rules.max !== undefined ? [h.Max(String(rules.max))] : []),
-      h.OnInput((value) => field.setValue(props.type === 'number' && value !== '' ? Number(value) : value)),
-      ...(enterAction
-        ? [h.OnKeyDown((key) => (key === 'Enter' ? triggerAction(props.name, undefined, enterAction) : Message.NoOp()))]
-        : []),
-    ])
+    const input = h.input
+      .class('nui-input')
+      .attrs({
+        name: props.name,
+        type: props.type,
+        placeholder: props.placeholder ?? undefined,
+        required: rules.required ? '' : undefined,
+        minlength: rules.minLength !== undefined ? String(rules.minLength) : undefined,
+        maxlength: rules.maxLength !== undefined ? String(rules.maxLength) : undefined,
+        min: rules.min !== undefined ? String(rules.min) : undefined,
+        max: rules.max !== undefined ? String(rules.max) : undefined,
+      })
+      .value(field.value === undefined || field.value === null ? '' : String(field.value))
+      .on('input', ({ value }) => field.setValue(props.type === 'number' && value !== '' ? Number(value) : value))
+    return enterAction
+      ? input.on('keydown', ({ key }) => (key === 'Enter' ? triggerAction(props.name, undefined, enterAction) : undefined))
+      : input
   },
 })
 
 interface TextareaProps {
   name: string
-  placeholder?: string | null
+  placeholder?: string | null | undefined
   rows: number
   value?: unknown
 }
@@ -112,14 +107,11 @@ export const Textarea = defineComponent({
   }),
   component: ({ props, h, stateField }: ComponentRenderProps<TextareaProps>) => {
     const field = stateField<string>(props.name, props.value, 'Textarea')
-    return h.textarea([
-      h.Class('nui-input'),
-      h.Name(props.name),
-      h.Rows(props.rows),
-      h.Value(field.value ?? ''),
-      ...(props.placeholder ? [h.Placeholder(props.placeholder)] : []),
-      h.OnInput((value) => field.setValue(value)),
-    ])
+    return h.textarea
+      .class('nui-input')
+      .attrs({ name: props.name, rows: String(props.rows), placeholder: props.placeholder ?? undefined })
+      .value(field.value ?? '')
+      .on('input', ({ value }) => field.setValue(value))
   },
 })
 
@@ -144,8 +136,8 @@ const options = (items: unknown[] | undefined): Option[] =>
 interface SelectProps {
   name: string
   items: unknown[]
-  placeholder?: string | null
-  rules?: Rules | null
+  placeholder?: string | null | undefined
+  rules?: Rules | null | undefined
   value?: unknown
 }
 
@@ -163,21 +155,19 @@ export const Select = defineComponent({
   component: ({ props, h, stateField }: ComponentRenderProps<SelectProps>) => {
     const field = stateField<string>(props.name, props.value, 'Select')
     const current = field.value ?? ''
-    return h.select(
-      [
-        h.Class('nui-input'),
-        h.Name(props.name),
-        h.Value(current),
-        ...(props.rules?.required ? [h.Required(true)] : []),
-        h.OnChange((value) => field.setValue(value)),
-      ],
-      [
-        ...(props.placeholder ? [h.option([h.Value(''), h.Disabled(true), h.Selected(current === '')], [props.placeholder])] : []),
-        ...options(props.items).map((option) =>
-          h.keyed('option')(option.value, [h.Value(option.value), h.Selected(option.value === current)], [option.label]),
+    return h.select
+      .class('nui-input')
+      .attrs({ name: props.name, required: props.rules?.required ? '' : undefined })
+      .value(current)
+      .on('change', ({ value }) => field.setValue(value))
+      .children(
+        props.placeholder
+          ? h.option.attr('value', '').disabled(true).selected(current === '').children(props.placeholder)
+          : null,
+        options(props.items).map((option) =>
+          h.option.key(option.value).attr('value', option.value).selected(option.value === current).children(option.label),
         ),
-      ],
-    )
+      )
   },
 })
 
@@ -185,7 +175,7 @@ interface RadioGroupProps {
   name: string
   items: unknown[]
   value?: unknown
-  legend?: string
+  legend?: string | undefined
 }
 
 export const RadioGroup = defineComponent({
@@ -199,21 +189,22 @@ export const RadioGroup = defineComponent({
   }),
   component: ({ props, h, stateField }: ComponentRenderProps<RadioGroupProps>) => {
     const field = stateField<string>(props.name, props.value, 'RadioGroup')
-    return h.fieldset([h.Class('nui-radio-group')], [
-      props.legend ? h.legend([], [props.legend]) : h.empty,
-      ...options(props.items).map((option) =>
-        h.keyed('label')(option.value, [h.Class('nui-choice')], [
-          h.input([
-            h.Type('radio'),
-            h.Name(props.name),
-            h.Value(option.value),
-            h.Checked(field.value === option.value),
-            h.OnChange(() => field.setValue(option.value)),
-          ]),
-          h.span([], [option.label]),
-        ]),
+    return h.fieldset.class('nui-radio-group').children(
+      props.legend ? h.legend(props.legend) : null,
+      options(props.items).map((option) =>
+        h.label
+          .key(option.value)
+          .class('nui-choice')
+          .children(
+            h.input
+              .attrs({ type: 'radio', name: props.name })
+              .value(option.value)
+              .checked(field.value === option.value)
+              .on('change', field.setValue(option.value)),
+            h.span(option.label),
+          ),
       ),
-    ])
+    )
   },
 })
 
@@ -221,7 +212,7 @@ interface ToggleProps {
   label: string
   checked?: unknown
   action?: unknown
-  description?: string
+  description?: string | undefined
   color: Color
 }
 
@@ -248,18 +239,18 @@ function renderToggle(kind: 'checkbox' | 'switch', componentType: string) {
     const checked = field.value === true
     const plan = asAction(props.action)
     const onToggle = !field.isReactive && plan ? triggerAction(props.label, undefined, plan) : field.setValue(!checked, plan)
-    return h.label([h.Class(`nui-choice nui-${kind}`), h.DataAttribute('color', props.color)], [
-      h.input([
-        h.Type('checkbox'),
-        ...(kind === 'switch' ? [h.Role('switch')] : []),
-        h.Checked(checked),
-        h.OnClick(onToggle),
-      ]),
-      h.span([h.Class('nui-choice-text')], [
-        h.span([], [props.label]),
-        props.description ? h.small([], [props.description]) : h.empty,
-      ]),
-    ])
+    return h.label
+      .class('nui-choice', `nui-${kind}`)
+      .attr('data-color', props.color)
+      .children(
+        h.input
+          .attrs({ type: 'checkbox', role: kind === 'switch' ? 'switch' : undefined })
+          .checked(checked)
+          .on('click', onToggle),
+        h.span
+          .class('nui-choice-text')
+          .children(h.span(props.label), props.description ? h.small(props.description) : null),
+      )
   }
 }
 
@@ -299,25 +290,26 @@ export const Slider = defineComponent({
   component: ({ props, h, stateField }: ComponentRenderProps<SliderProps>) => {
     const field = stateField<number>(props.name, props.value, 'Slider')
     const value = typeof field.value === 'number' ? field.value : Number(field.value ?? props.min) || props.min
-    return h.div([h.Class('nui-slider')], [
-      h.input([
-        h.Type('range'),
-        h.Name(props.name),
-        h.Min(String(props.min)),
-        h.Max(String(props.max)),
-        h.Step(String(props.step)),
-        h.Value(String(value)),
-        h.OnInput((next) => field.setValue(Number(next))),
-      ]),
-      h.output([], [String(value)]),
-    ])
+    return h.div.class('nui-slider').children(
+      h.input
+        .attrs({
+          type: 'range',
+          name: props.name,
+          min: String(props.min),
+          max: String(props.max),
+          step: String(props.step),
+        })
+        .value(String(value))
+        .on('input', ({ value: next }) => field.setValue(Number(next))),
+      h.output(String(value)),
+    )
   },
 })
 
 interface FormFieldProps {
   label: string
   control: unknown
-  description?: string
+  description?: string | undefined
   required: boolean
 }
 
@@ -332,9 +324,11 @@ export const FormField = defineComponent({
     required: z.boolean().default(false),
   }),
   component: ({ props, h, renderNode }: ComponentRenderProps<FormFieldProps>) =>
-    h.label([h.Class('nui-form-field')], [
-      h.span([h.Class('nui-form-field-label')], [props.label, props.required ? h.span([h.Class('required')], [' *']) : h.empty]),
-      props.description ? h.small([], [props.description]) : h.empty,
-      ...asChildren(renderNode(props.control)),
-    ]),
+    h.label.class('nui-form-field').children(
+      h.span
+        .class('nui-form-field-label')
+        .children(props.label, props.required ? h.span.class('required').children(' *') : null),
+      props.description ? h.small(props.description) : null,
+      asChildren(renderNode(props.control)),
+    ),
 })

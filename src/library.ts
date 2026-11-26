@@ -7,29 +7,33 @@ import {
   type Library as CoreLibrary,
   type LibraryDefinition as CoreLibraryDefinition,
 } from '@openuidev/lang-core'
-import type { Html, HtmlBuilder } from 'foldkit/html'
+import type { View } from '@effect/ui'
+import type { Html } from '@effect/ui/html'
 import type { z } from 'zod'
 import type { $ZodObject } from 'zod/v4/core'
 import type { ActionPlan } from '@openuidev/lang-core'
-import type { ActionConfig, Message } from './message.js'
+import type { ActionConfig, OpenUIMessage as Message } from './messages.js'
 
 // Re-export framework-agnostic types unchanged.
 export type { ComponentGroup, PromptOptions, SubComponentOf } from '@openuidev/lang-core'
 
-// ─── Foldkit-specific rendering types ────────────────────────────────────────
+// ─── Effect UI rendering types ────────────────────────────────────────
 
 /**
  * What a component renderer may hand back to its caller to be spliced into
  * an element's children: a built node, raw text, a list of either (nested
  * arrays are flattened), or nothing.
  */
-export type RenderResult = Html | string | ReadonlyArray<Html | string | null> | null
+export type RenderResult = RenderNode | string | ReadonlyArray<RenderNode | string | null> | null
 
-/** Props passed to every Foldkit component renderer. */
+/** A built element (or element builder) in the `OpenUI` component's view. */
+export type RenderNode = View.Content<Message, any>
+
+/** Props passed to every component renderer. */
 export interface ComponentRenderProps<P = Record<string, unknown>>
   extends CoreComponentRenderProps<P, RenderResult> {
-  /** The builder for this renderer's Message universe — the OpenUI Submodel's own. */
-  readonly h: HtmlBuilder<Message>
+  /** The element builder of the `OpenUI` component's view: its handlers send `OpenUI`'s own messages. */
+  readonly h: Html.H<Message>
   /** Whether the model is still streaming; components typically disable inputs while true. */
   readonly isStreaming: boolean
   /** Whether any `Query()` is currently fetching; a component can use this to show a loading indicator. */
@@ -99,7 +103,7 @@ export type LibraryDefinition = CoreLibraryDefinition<ComponentRenderer<any>>
 // ─── defineComponent ──────────────────────────────────────────────────────────
 
 /**
- * Define a component with name, schema, description, and a Foldkit renderer.
+ * Define a component with name, schema, description, and an Effect UI renderer.
  *
  * @example
  * ```ts
@@ -107,7 +111,7 @@ export type LibraryDefinition = CoreLibraryDefinition<ComponentRenderer<any>>
  *   name: 'Greeting',
  *   description: 'Displays a greeting message',
  *   props: z.object({ name: z.string() }),
- *   component: ({ props, h }) => h.div([], [`Hello, ${props.name}!`]),
+ *   component: ({ props, h }) => h.div(`Hello, ${props.name}!`),
  * })
  * ```
  */
