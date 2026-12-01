@@ -1,5 +1,5 @@
 {
-  "name": "foldkit-openui-playground",
+  "name": "effect-ui-openui-playground",
   "private": true,
   "version": "0.0.0",
   "type": "module",
@@ -12,7 +12,7 @@
   "dependencies": {
     "@effect/ui": "https://pkg.pr.new/Effect-TS/ui/@effect/ui@092046a",
     "effect": "^4.1.6",
-    "foldkit-openui": "file:..",
+    "effect-ui-openui": "file:..",
     "zod": "^4.6.7"
   },
   "devDependencies": {

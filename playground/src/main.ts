@@ -7,7 +7,7 @@ import {
   OpenUI,
   selectErrors,
   type OpenUIError,
-} from 'foldkit-openui'
+} from 'effect-ui-openui'
 import { tokenizeJson, tokenizeOpenUI, type Token } from './highlight.js'
 import { playgroundLibrary } from './library.js'
 import { PRESETS } from './presets.js'
@@ -250,7 +250,7 @@ const Playground = PlaygroundDef.make({
     h.div.class('app').children(
       h.header.children(
         h.div.class('title').children(
-          h.span.class('logo').children('foldkit-openui'),
+          h.span.class('logo').children('effect-ui-openui'),
           h.span
             .class('tagline')
             .children(`Effect UI bindings for OpenUI Lang — playground · ${componentCount} Nuxt UI-style components`),
@@ -266,7 +266,7 @@ const Playground = PlaygroundDef.make({
         ),
         h.nav.children(
           h.a.attrs({ href: 'https://github.com/knownasilya/foldkit-openui', target: '_blank' }).children('GitHub'),
-          h.a.attrs({ href: 'https://www.npmjs.com/package/foldkit-openui', target: '_blank' }).children('npm'),
+          h.a.attrs({ href: 'https://www.npmjs.com/package/effect-ui-openui', target: '_blank' }).children('npm'),
         ),
       ),
       h.div.class('presets').children(

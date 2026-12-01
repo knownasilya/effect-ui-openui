@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { asChildren, defineComponent, type ComponentRenderProps } from 'foldkit-openui'
+import { asChildren, defineComponent, type ComponentRenderProps } from 'effect-ui-openui'
 import { children, color, COLORS, initials, size, subProps, type Color, type Size } from './shared.js'
 
 export const Heading = defineComponent({

@@ -12,7 +12,7 @@ import { normalizeToolProvider, type ToolProviderInput } from './toolProvider.js
 export class OpenUIQueryManager extends Context.Service<
   OpenUIQueryManager,
   { readonly queryManager: QueryManager | null }
->()('foldkit-openui/OpenUIQueryManager') {
+>()('effect-ui-openui/OpenUIQueryManager') {
   static readonly layer = (toolProvider: ToolProviderInput | undefined): Layer.Layer<OpenUIQueryManager> =>
     toolProvider === undefined
       ? Layer.succeed(OpenUIQueryManager, { queryManager: null })
@@ -45,7 +45,7 @@ export type RunStep = typeof RunStep.Type
  * the remaining steps. Its results surface through the QueryManager's
  * snapshot, so the Command itself reports nothing.
  */
-export class RunSteps extends Command.Service<RunSteps>()('foldkit-openui/RunSteps', {
+export class RunSteps extends Command.Service<RunSteps>()('effect-ui-openui/RunSteps', {
   args: { steps: Schema.Array(RunStep) },
   success: Schema.Void,
   mode: 'queue',

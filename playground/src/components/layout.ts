@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { asChildren, defineComponent, type ComponentRenderProps } from 'foldkit-openui'
+import { asChildren, defineComponent, type ComponentRenderProps } from 'effect-ui-openui'
 import { action, asAction, children } from './shared.js'
 
 const GAPS = ['xs', 'sm', 'md', 'lg'] as const
