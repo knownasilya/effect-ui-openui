@@ -18,7 +18,7 @@
 
 export interface FieldValue {
   readonly value: unknown
-  readonly componentType?: string
+  readonly componentType?: string | undefined
 }
 
 export interface StoreState {

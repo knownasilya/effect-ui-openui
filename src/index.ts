@@ -1,3 +1,9 @@
+// ─── The renderer component ───────────────────────────────────────────────────
+
+export { interpretAction, OpenUI, OpenUINoDeps } from './OpenUI.js'
+export { OpenUIEvents, OpenUIMessage, OpenUIModel, OpenUIProps } from './messages.js'
+export type { ActionConfig } from './messages.js'
+
 // ─── Component definition ────────────────────────────────────────────────────
 
 export { tagSchemaId } from '@openuidev/lang-core'
@@ -10,39 +16,23 @@ export type {
   Library,
   LibraryDefinition,
   PromptOptions,
+  RenderNode,
   RenderResult,
   StateField,
   SubComponentOf,
 } from './library.js'
 
-// ─── Model ────────────────────────────────────────────────────────────────────
+// ─── Derived state and selectors ───────────────────────────────────────────────
 
-export { init, reflectResponse, selectErrors, selectEvaluatedRoot, selectIsQueryLoading } from './model.js'
-export type { EvaluatedRoot, Model } from './model.js'
+export { deriveState, parse, selectErrors, selectEvaluatedRoot, selectIsQueryLoading } from './state.js'
+export type { EvaluatedRoot, OpenUIState } from './state.js'
 
 // ─── Tool provider (Query()/Mutation() support) ────────────────────────────────
 
 export { normalizeToolProvider } from './toolProvider.js'
 export type { ToolProviderInput } from './toolProvider.js'
-export { QueryManagerResource, managedResources } from './resources.js'
-export type { QueryManagerService } from './resources.js'
-export { subscriptions } from './subscriptions.js'
-export { FireMutation, InvalidateQuery, RunSteps } from './commands.js'
-export type { RunStep } from './commands.js'
+export { OpenUIQueryManager, RunStep, RunSteps } from './queryManager.js'
 export { buildMutationNodes, buildQueryNodes } from './query.js'
-
-// ─── Message / OutMessage ──────────────────────────────────────────────────────
-
-export { Message, OutMessage } from './message.js'
-export type { ActionConfig } from './message.js'
-
-// ─── Update ─────────────────────────────────────────────────────────────────────
-
-export { update } from './update.js'
-
-// ─── View ───────────────────────────────────────────────────────────────────────
-
-export { view } from './view.js'
 
 // ─── Rendering (for advanced/manual use) ───────────────────────────────────────
 

@@ -1,7 +1,7 @@
 {
   "name": "foldkit-openui",
   "version": "0.1.0",
-  "description": "Foldkit bindings for OpenUI Lang — render streamed, model-generated UI as Foldkit views.",
+  "description": "Effect UI bindings for OpenUI Lang — render streamed, model-generated UI as an Effect UI component.",
   "license": "MIT",
   "type": "module",
   "main": "dist/index.js",
@@ -26,7 +26,6 @@
   "keywords": [
     "openui",
     "generative-ui",
-    "foldkit",
     "llm",
     "streaming",
     "renderer",
@@ -34,7 +33,8 @@
     "ai",
     "components",
     "openui-lang",
-    "effect"
+    "effect",
+    "effect-ui"
   ],
   "homepage": "https://github.com/knownasilya/foldkit-openui",
   "repository": {
@@ -48,13 +48,14 @@
     "@openuidev/lang-core": "^0.4.1"
   },
   "peerDependencies": {
-    "effect": ">=4.1.0",
-    "foldkit": ">=0.170.0",
+    "@effect/ui": "*",
+    "effect": ">=4.1.4",
     "zod": "^3.25.0 || ^4.0.0"
   },
   "devDependencies": {
-    "effect": "^4.1.2",
-    "foldkit": "^0.170.0",
+    "@effect/ui": "https://pkg.pr.new/Effect-TS/ui/@effect/ui@092046a",
+    "@effect/vitest": "^4.1.6",
+    "effect": "^4.1.6",
     "typescript": "^5.7.0",
     "vitest": "^5.1.0",
     "zod": "^4.6.7"

@@ -10,8 +10,8 @@
     "deploy": "npm run build && wrangler deploy"
   },
   "dependencies": {
-    "effect": "^4.1.2",
-    "foldkit": "^0.170.0",
+    "@effect/ui": "https://pkg.pr.new/Effect-TS/ui/@effect/ui@092046a",
+    "effect": "^4.1.6",
     "foldkit-openui": "file:..",
     "zod": "^4.6.7"
   },
