@@ -1,11 +1,11 @@
 import { UiSchema } from '@effect/ui'
 import { BrowserHost, Html } from '@effect/ui/html'
 import { Effect, Layer, Schema } from 'effect'
-import { OpenUI } from 'foldkit-openui'
+import { OpenUI } from 'effect-ui-openui'
 import { demoLibrary } from './library.js'
 
 const INITIAL_SOURCE = [
-  'header = Heading("Welcome to foldkit-openui")',
+  'header = Heading("Welcome to effect-ui-openui")',
   'intro = Paragraph("This text area holds raw OpenUI Lang. Edit it and the preview re-renders immediately — this is what a streaming LLM response would drive, one chunk at a time.")',
   'form = TextField("name", "Your name")',
   'greetBtn = Button("Say hi", {type: "continue_conversation"})',

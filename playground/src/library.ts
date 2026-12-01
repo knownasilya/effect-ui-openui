@@ -1,4 +1,4 @@
-import { createLibrary } from 'foldkit-openui'
+import { createLibrary } from 'effect-ui-openui'
 import * as Content from './components/content.js'
 import * as Data from './components/data.js'
 import * as Forms from './components/forms.js'

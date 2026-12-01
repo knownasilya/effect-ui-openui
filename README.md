@@ -1,15 +1,15 @@
-# foldkit-openui
+# effect-ui-openui
 
 [Effect UI](https://ui.effect.website) bindings for [OpenUI Lang](https://openui.com/docs/openui-lang): define components, generate a system prompt, and render streamed, model-generated UI as an Effect UI component.
 
-Effect UI (`@effect/ui`) continues the work of [Foldkit](https://foldkit.dev) 0.x, which this package targeted until now. It is the Effect UI counterpart to [`@openuidev/vue-lang`](https://www.npmjs.com/package/@openuidev/vue-lang) and [`@openuidev/react-lang`](https://www.npmjs.com/package/@openuidev/react-lang). OpenUI Lang's parser and runtime do the real work, and this package is the framework binding. See [Architecture](#architecture) for what differs and why, and [Migrating from Foldkit 0.x](#migrating-from-foldkit-0x) if you used an earlier version.
+Effect UI (`@effect/ui`) continues the work of [Foldkit](https://foldkit.dev) 0.x, which this package targeted until now, as `foldkit-openui`. It is the Effect UI counterpart to [`@openuidev/vue-lang`](https://www.npmjs.com/package/@openuidev/vue-lang) and [`@openuidev/react-lang`](https://www.npmjs.com/package/@openuidev/react-lang). OpenUI Lang's parser and runtime do the real work, and this package is the framework binding. See [Architecture](#architecture) for what differs and why, and [Migrating from Foldkit 0.x](#migrating-from-foldkit-0x) if you used an earlier version.
 
 ## Install
 
 Effect UI is in public preview and isn't on npm yet. Install a snapshot build from [pkg.pr.new](https://pkg.pr.new/~/Effect-TS/ui), pinned to a commit:
 
 ```bash
-npm install foldkit-openui @openuidev/lang-core effect zod \
+npm install effect-ui-openui @openuidev/lang-core effect zod \
   "@effect/ui@https://pkg.pr.new/Effect-TS/ui/@effect/ui@092046a"
 ```
 
@@ -25,7 +25,7 @@ A component renderer is a plain function: `props` in, Effect UI elements out. It
 
 ```ts
 import { z } from 'zod'
-import { defineComponent } from 'foldkit-openui'
+import { defineComponent } from 'effect-ui-openui'
 
 const Greeting = defineComponent({
   name: 'Greeting',
@@ -46,7 +46,7 @@ const Button = defineComponent({
 ### 2. Create a library and generate a prompt
 
 ```ts
-import { createLibrary } from 'foldkit-openui'
+import { createLibrary } from 'effect-ui-openui'
 
 const library = createLibrary({ components: [Greeting, Button] })
 
@@ -64,7 +64,7 @@ const systemPrompt = library.prompt({
 import { UiSchema } from '@effect/ui'
 import { Html } from '@effect/ui/html'
 import { Schema } from 'effect'
-import { OpenUI } from 'foldkit-openui'
+import { OpenUI } from 'effect-ui-openui'
 
 const AssistantMessageMessage = UiSchema.TaggedEnum({
   TriggeredOpenUIAction: { events: Schema.Unknown },
@@ -190,7 +190,7 @@ A few things worth knowing:
 import { HtmlLocator, HtmlScene } from '@effect/ui/html/testing'
 import { it } from '@effect/vitest'
 import { Effect } from 'effect'
-import { OpenUI, OpenUIEvents } from 'foldkit-openui'
+import { OpenUI, OpenUIEvents } from 'effect-ui-openui'
 
 it.effect('reports the clicked button', () =>
   Effect.gen(function* () {
@@ -242,7 +242,7 @@ npm install
 npm run dev
 ```
 
-It is live at <https://foldkit-openui-playground.knownasilya.workers.dev>. Each push to `main` that passes CI deploys it ([`.github/workflows/ci.yml`](./.github/workflows/ci.yml)). The workflow needs the `CLOUDFLARE_API_TOKEN` secret and the `CLOUDFLARE_ACCOUNT_ID` variable in the repo settings. To deploy by hand, run `npm run deploy` in `playground/`.
+It is live at <https://effect-ui-openui-playground.knownasilya.workers.dev>. Each push to `main` that passes CI deploys it ([`.github/workflows/ci.yml`](./.github/workflows/ci.yml)). The workflow needs the `CLOUDFLARE_API_TOKEN` secret and the `CLOUDFLARE_ACCOUNT_ID` variable in the repo settings. To deploy by hand, run `npm run deploy` in `playground/`.
 
 ## Architecture
 

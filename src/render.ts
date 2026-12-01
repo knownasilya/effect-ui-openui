@@ -145,13 +145,13 @@ export function asChildren(result: RenderResult): ReadonlyArray<RenderNode | str
 export function renderElementNode(node: ElementNode, state: OpenUIState, h: H): RenderResult {
   const componentDef = state.library.components[node.typeName]
   if (!componentDef) {
-    console.warn(`[foldkit-openui] Unknown component "${node.typeName}" (statement "${node.statementId}")`)
+    console.warn(`[effect-ui-openui] Unknown component "${node.typeName}" (statement "${node.statementId}")`)
     return null
   }
   try {
     return componentDef.component(buildRenderProps(node, node.props, state, h))
   } catch (error) {
-    console.error(`[foldkit-openui] "${node.typeName}" failed to render:`, error)
+    console.error(`[effect-ui-openui] "${node.typeName}" failed to render:`, error)
     return null
   }
 }

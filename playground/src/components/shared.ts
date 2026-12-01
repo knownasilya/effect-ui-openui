@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { tagSchemaId, type ActionConfig, type ActionPlan } from 'foldkit-openui'
+import { tagSchemaId, type ActionConfig, type ActionPlan } from 'effect-ui-openui'
 
 // Shared prop vocabulary, after Nuxt UI's `color`/`variant`/`size` props
 // (https://ui.nuxt.com). Every component maps these to data attributes and

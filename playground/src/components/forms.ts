@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { asChildren, defineComponent, reactive, type ComponentRenderProps } from 'foldkit-openui'
+import { asChildren, defineComponent, reactive, type ComponentRenderProps } from 'effect-ui-openui'
 import { action, asAction, color, size, subProps, type Color, type Size } from './shared.js'
 
 const BUTTON_VARIANTS = ['solid', 'outline', 'soft', 'subtle', 'ghost', 'link'] as const

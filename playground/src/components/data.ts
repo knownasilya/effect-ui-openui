@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { asChildren, defineComponent, reactive, type ComponentRenderProps } from 'foldkit-openui'
+import { asChildren, defineComponent, reactive, type ComponentRenderProps } from 'effect-ui-openui'
 import { children, subProps } from './shared.js'
 
 const Column = z.object({ key: z.string(), label: z.string() })
