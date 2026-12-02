@@ -7,8 +7,8 @@ import {
   type Library as CoreLibrary,
   type LibraryDefinition as CoreLibraryDefinition,
 } from '@openuidev/lang-core'
-import type { View } from '@effect/ui'
-import type { Html } from '@effect/ui/html'
+import type { View } from 'effect/ui'
+import type { Html } from 'effect/ui/html'
 import type { z } from 'zod'
 import type { $ZodObject } from 'zod/v4/core'
 import type { ActionPlan } from '@openuidev/lang-core'

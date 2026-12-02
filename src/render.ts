@@ -6,7 +6,7 @@ import {
   type ASTNode,
   type ElementNode,
 } from '@openuidev/lang-core'
-import type { Html } from '@effect/ui/html'
+import type { Html } from 'effect/ui/html'
 import type { ComponentRenderProps, RenderNode, RenderResult, StateField } from './library.js'
 import { OpenUIMessage, type ActionConfig } from './messages.js'
 import { selectIsQueryLoading, toEvaluationContext, type OpenUIState } from './state.js'

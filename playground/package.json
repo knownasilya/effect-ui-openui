@@ -10,8 +10,7 @@
     "deploy": "npm run build && wrangler deploy"
   },
   "dependencies": {
-    "@effect/ui": "https://pkg.pr.new/Effect-TS/ui/@effect/ui@092046a",
-    "effect": "^4.1.6",
+    "effect": "^4.2.0",
     "effect-ui-openui": "file:..",
     "zod": "^4.6.7"
   },

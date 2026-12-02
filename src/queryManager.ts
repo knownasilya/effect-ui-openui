@@ -1,5 +1,5 @@
 import { createQueryManager, type MutationNode, type QueryManager, type QueryNode } from '@openuidev/lang-core'
-import { Command } from '@effect/ui'
+import { Command } from 'effect/ui'
 import { Context, Effect, Layer, Queue, Schema, Stream } from 'effect'
 import { OpenUIMessage } from './messages.js'
 import { normalizeToolProvider, type ToolProviderInput } from './toolProvider.js'

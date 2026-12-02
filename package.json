@@ -48,14 +48,12 @@
     "@openuidev/lang-core": "^0.4.1"
   },
   "peerDependencies": {
-    "@effect/ui": "*",
-    "effect": ">=4.1.4",
+    "effect": ">=4.2.0",
     "zod": "^3.25.0 || ^4.0.0"
   },
   "devDependencies": {
-    "@effect/ui": "https://pkg.pr.new/Effect-TS/ui/@effect/ui@092046a",
-    "@effect/vitest": "^4.1.6",
-    "effect": "^4.1.6",
+    "@effect/vitest": "^4.2.0",
+    "effect": "^4.2.0",
     "typescript": "^5.7.0",
     "vitest": "^5.1.0",
     "zod": "^4.6.7"

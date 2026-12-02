@@ -2,18 +2,17 @@
 
 [Effect UI](https://ui.effect.website) bindings for [OpenUI Lang](https://openui.com/docs/openui-lang): define components, generate a system prompt, and render streamed, model-generated UI as an Effect UI component.
 
-Effect UI (`@effect/ui`) continues the work of [Foldkit](https://foldkit.dev) 0.x, which this package targeted until now, as `foldkit-openui`. It is the Effect UI counterpart to [`@openuidev/vue-lang`](https://www.npmjs.com/package/@openuidev/vue-lang) and [`@openuidev/react-lang`](https://www.npmjs.com/package/@openuidev/react-lang). OpenUI Lang's parser and runtime do the real work, and this package is the framework binding. See [Architecture](#architecture) for what differs and why, and [Migrating from Foldkit 0.x](#migrating-from-foldkit-0x) if you used an earlier version.
+Effect UI (`effect/ui`, part of `effect` since 4.2) continues the work of [Foldkit](https://foldkit.dev) 0.x, which this package targeted until now, as `foldkit-openui`. It is the Effect UI counterpart to [`@openuidev/vue-lang`](https://www.npmjs.com/package/@openuidev/vue-lang) and [`@openuidev/react-lang`](https://www.npmjs.com/package/@openuidev/react-lang). OpenUI Lang's parser and runtime do the real work, and this package is the framework binding. See [Architecture](#architecture) for what differs and why, and [Migrating from Foldkit 0.x](#migrating-from-foldkit-0x) if you used an earlier version.
 
 ## Install
 
-Effect UI is in public preview and isn't on npm yet. Install a snapshot build from [pkg.pr.new](https://pkg.pr.new/~/Effect-TS/ui), pinned to a commit:
+Effect UI ships inside `effect` from 4.2, as `effect/ui`, `effect/ui/html` and `effect/ui/testing`, so there is no separate package to install:
 
 ```bash
-npm install effect-ui-openui @openuidev/lang-core effect zod \
-  "@effect/ui@https://pkg.pr.new/Effect-TS/ui/@effect/ui@092046a"
+npm install effect-ui-openui @openuidev/lang-core effect zod
 ```
 
-**Peer dependencies:** `@effect/ui` (a snapshot build, until it's on npm), `effect >=4.1.4`, `zod ^3.25.0 || ^4.0.0`. Built against `@openuidev/lang-core ^0.4.1` (OpenUI Lang 0.5), the same line `@openuidev/vue-lang` targets.
+**Peer dependencies:** `effect >=4.2.0`, `zod ^3.25.0 || ^4.0.0`. Built against `@openuidev/lang-core ^0.4.1` (OpenUI Lang 0.5), the same line `@openuidev/vue-lang` targets.
 
 Effect UI requires `strict` and `exactOptionalPropertyTypes` in your `tsconfig.json`.
 
@@ -61,8 +60,8 @@ const systemPrompt = library.prompt({
 `OpenUI` is an ordinary Effect UI component. Call it in your view with `h`, pass the response text in props, and map the events it reports in `onEmit`. Its Model, its `update` and its Commands are its own, so your component stores and forwards nothing for it.
 
 ```ts
-import { UiSchema } from '@effect/ui'
-import { Html } from '@effect/ui/html'
+import { UiSchema } from 'effect/ui'
+import { Html } from 'effect/ui/html'
 import { Schema } from 'effect'
 import { OpenUI } from 'effect-ui-openui'
 
@@ -239,7 +238,7 @@ A few things worth knowing:
 `OpenUI` is a component, so Effect UI's test kinds work on it directly, with [`@effect/vitest`](https://www.npmjs.com/package/@effect/vitest):
 
 ```ts
-import { HtmlLocator, HtmlScene } from '@effect/ui/html/testing'
+import { HtmlLocator, HtmlScene } from 'effect/ui/html/testing'
 import { it } from '@effect/vitest'
 import { Effect } from 'effect'
 import { OpenUI, OpenUIEvents } from 'effect-ui-openui'

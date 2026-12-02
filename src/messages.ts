@@ -1,5 +1,5 @@
 import type { ActionEvent, OpenUIError, QuerySnapshot } from '@openuidev/lang-core'
-import { UiSchema } from '@effect/ui'
+import { UiSchema } from 'effect/ui'
 import { Schema } from 'effect'
 import type { Library } from './library.js'
 import type { ToolProviderInput } from './toolProvider.js'
