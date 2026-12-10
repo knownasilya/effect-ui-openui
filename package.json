@@ -1,6 +1,6 @@
 {
   "name": "effect-ui-openui",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Effect UI bindings for OpenUI Lang — render streamed, model-generated UI as an Effect UI component.",
   "license": "MIT",
   "type": "module",
