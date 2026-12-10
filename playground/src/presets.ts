@@ -161,4 +161,22 @@ export const PRESETS: readonly Preset[] = [
       'team = Card("Team", [Table([{name: "Ada Lovelace", role: "Engineering", status: Badge("Active", "success", "soft", "sm")}, {name: "Grace Hopper", role: "Platform", status: Badge("Away", "warning", "soft", "sm")}, {name: "Alan Turing", role: "Research", status: Badge("Active", "success", "soft", "sm")}], [{key: "name", label: "Name"}, {key: "role", label: "Team"}, {key: "status", label: "Status"}])])',
     ),
   },
+  {
+    name: '3D scene',
+    description: 'A Three.js scene driven by $variables from ordinary controls',
+    source: lines(
+      'root = Stack([intro, Grid([viewer, controls], 2)])',
+      '$shape = "knot"',
+      '$color = "primary"',
+      '$speed = 3',
+      '$wireframe = false',
+      'intro = Paragraph("A Three.js scene in the preview. The controls write $variables and the scene reads them, so it changes as you do. Click the shape to fire its action.")',
+      'viewer = Card("Scene", [Scene3D("A spinning 3D shape", $shape, $color, $speed, $wireframe, 280, Action([@ToAssistant("Clicked the 3D shape")]))])',
+      'controls = Card("Controls", [shapeField, colorField, speedField, wireSwitch])',
+      'shapeField = FormField("Shape", Select("shape", [SelectItem("cube", "Cube"), SelectItem("sphere", "Sphere"), SelectItem("torus", "Torus"), SelectItem("knot", "Torus knot"), SelectItem("cone", "Cone"), SelectItem("icosahedron", "Icosahedron")], null, null, $shape))',
+      'colorField = FormField("Color", Select("color", [SelectItem("primary", "Blue"), SelectItem("secondary", "Violet"), SelectItem("success", "Green"), SelectItem("warning", "Amber"), SelectItem("error", "Red"), SelectItem("neutral", "Gray")], null, null, $color))',
+      'speedField = FormField("Spin speed", Slider("speed", $speed, 0, 10, 1))',
+      'wireSwitch = Switch("Wireframe", $wireframe, null, "Show the mesh instead of the surface")',
+    ),
+  },
 ]
