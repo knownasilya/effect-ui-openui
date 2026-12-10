@@ -11,12 +11,12 @@ import { action, asAction, color, type Color } from './shared.js'
 // itself is imported inside the mount, so it loads in its own chunk the first
 // time a scene renders, not with the playground.
 
-const SHAPES = ['cube', 'sphere', 'torus', 'knot', 'cone', 'icosahedron'] as const
-type Shape = (typeof SHAPES)[number]
+export const SHAPES = ['cube', 'sphere', 'torus', 'knot', 'cone', 'icosahedron'] as const
+export type Shape = (typeof SHAPES)[number]
 
 // The playground's color tokens (index.html), as hex: WebGL can't read CSS
 // variables, and `neutral` is a light-dark() pair there.
-const COLOR_HEX: Record<Color, string> = {
+export const COLOR_HEX: Record<Color, string> = {
   primary: '#3b82f6',
   secondary: '#8b5cf6',
   success: '#22c55e',
@@ -35,7 +35,7 @@ const SceneArgs = {
 }
 type SceneArgs = { readonly [K in keyof typeof SceneArgs]: (typeof SceneArgs)[K]['Type'] }
 
-function makeGeometry(THREE: typeof Three, shape: Shape): Three.BufferGeometry {
+export function makeGeometry(THREE: typeof Three, shape: Shape): Three.BufferGeometry {
   switch (shape) {
     case 'cube':
       return new THREE.BoxGeometry(1.4, 1.4, 1.4)

@@ -4,6 +4,7 @@ import * as Data from './components/data.js'
 import * as Forms from './components/forms.js'
 import * as Layout from './components/layout.js'
 import * as Scene3D from './components/scene3d.js'
+import * as World3D from './components/world3d.js'
 
 // Components styled after Nuxt UI (https://ui.nuxt.com): same names and the
 // same color/variant/size vocabulary, rendered as Effect UI elements and styled
@@ -43,7 +44,16 @@ const groups = {
     Forms.Slider,
   ],
   Data: [Data.Table, Data.Tabs, Data.TabItem, Data.ItemList],
-  '3D': [Scene3D.Scene3D],
+  '3D': [
+    Scene3D.Scene3D,
+    World3D.World3D,
+    World3D.Box3D,
+    World3D.Sphere3D,
+    World3D.Torus3D,
+    World3D.Knot3D,
+    World3D.Cone3D,
+    World3D.Label3D,
+  ],
 }
 
 export const playgroundLibrary = createLibrary({
