@@ -83,7 +83,7 @@ export const Tabs = defineComponent({
           tabs.map((tab) =>
             h.button
               .key(tab.label)
-              .attrs({ type: 'button', role: 'tab', 'aria-selected': String(tab === active) })
+              .attrs({ type: 'button', role: 'tab', 'aria-selected': tab === active ? 'true' : 'false' })
               .on('click', field.setValue(tab.label))
               .children(tab.label),
           ),

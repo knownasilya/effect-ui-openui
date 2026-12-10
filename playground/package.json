@@ -10,13 +10,14 @@
     "deploy": "npm run build && wrangler deploy"
   },
   "dependencies": {
-    "@effect/ui": "https://pkg.pr.new/Effect-TS/ui/@effect/ui@092046a",
-    "effect": "^4.1.6",
+    "effect": "^4.2.0",
     "effect-ui-openui": "file:..",
+    "three": "^0.187.0",
     "zod": "^4.6.7"
   },
   "devDependencies": {
     "@cloudflare/vite-plugin": "^1.67.0",
+    "@types/three": "^0.187.0",
     "typescript": "^5.7.0",
     "vite": "^6.0.0",
     "wrangler": "^4.158.0"

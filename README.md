@@ -2,18 +2,21 @@
 
 [Effect UI](https://ui.effect.website) bindings for [OpenUI Lang](https://openui.com/docs/openui-lang): define components, generate a system prompt, and render streamed, model-generated UI as an Effect UI component.
 
-Effect UI (`@effect/ui`) continues the work of [Foldkit](https://foldkit.dev) 0.x, which this package targeted until now, as `foldkit-openui`. It is the Effect UI counterpart to [`@openuidev/vue-lang`](https://www.npmjs.com/package/@openuidev/vue-lang) and [`@openuidev/react-lang`](https://www.npmjs.com/package/@openuidev/react-lang). OpenUI Lang's parser and runtime do the real work, and this package is the framework binding. See [Architecture](#architecture) for what differs and why, and [Migrating from Foldkit 0.x](#migrating-from-foldkit-0x) if you used an earlier version.
+[![A 3D bar chart and floating shapes in the playground, each object its own OpenUI component. Click to watch the 2-minute demo.](./docs/demo-poster.jpg)](./docs/demo.mp4)
+
+**[Watch the 2-minute demo](./docs/demo.mp4)**: a response streaming in statement by statement, two-way `$variables`, `Query()` and `Mutation()`, drag and drop, and Three.js scenes, including a 3D world where every object is a component.
+
+Effect UI (`effect/ui`, part of `effect` since 4.2) continues the work of [Foldkit](https://foldkit.dev) 0.x, which this package targeted until now, as `foldkit-openui`. It is the Effect UI counterpart to [`@openuidev/vue-lang`](https://www.npmjs.com/package/@openuidev/vue-lang) and [`@openuidev/react-lang`](https://www.npmjs.com/package/@openuidev/react-lang). OpenUI Lang's parser and runtime do the real work, and this package is the framework binding. See [Architecture](#architecture) for what differs and why, and [Migrating from Foldkit 0.x](#migrating-from-foldkit-0x) if you used an earlier version.
 
 ## Install
 
-Effect UI is in public preview and isn't on npm yet. Install a snapshot build from [pkg.pr.new](https://pkg.pr.new/~/Effect-TS/ui), pinned to a commit:
+Effect UI ships inside `effect` from 4.2, as `effect/ui`, `effect/ui/html` and `effect/ui/testing`, so there is no separate package to install:
 
 ```bash
-npm install effect-ui-openui @openuidev/lang-core effect zod \
-  "@effect/ui@https://pkg.pr.new/Effect-TS/ui/@effect/ui@092046a"
+npm install effect-ui-openui @openuidev/lang-core effect zod
 ```
 
-**Peer dependencies:** `@effect/ui` (a snapshot build, until it's on npm), `effect >=4.1.4`, `zod ^3.25.0 || ^4.0.0`. Built against `@openuidev/lang-core ^0.4.1` (OpenUI Lang 0.5), the same line `@openuidev/vue-lang` targets.
+**Peer dependencies:** `effect >=4.2.0`, `zod ^3.25.0 || ^4.0.0`. Built against `@openuidev/lang-core ^0.4.1` (OpenUI Lang 0.5), the same line `@openuidev/vue-lang` targets.
 
 Effect UI requires `strict` and `exactOptionalPropertyTypes` in your `tsconfig.json`.
 
@@ -61,8 +64,8 @@ const systemPrompt = library.prompt({
 `OpenUI` is an ordinary Effect UI component. Call it in your view with `h`, pass the response text in props, and map the events it reports in `onEmit`. Its Model, its `update` and its Commands are its own, so your component stores and forwards nothing for it.
 
 ```ts
-import { UiSchema } from '@effect/ui'
-import { Html } from '@effect/ui/html'
+import { UiSchema } from 'effect/ui'
+import { Html } from 'effect/ui/html'
 import { Schema } from 'effect'
 import { OpenUI } from 'effect-ui-openui'
 
@@ -239,7 +242,7 @@ A few things worth knowing:
 `OpenUI` is a component, so Effect UI's test kinds work on it directly, with [`@effect/vitest`](https://www.npmjs.com/package/@effect/vitest):
 
 ```ts
-import { HtmlLocator, HtmlScene } from '@effect/ui/html/testing'
+import { HtmlLocator, HtmlScene } from 'effect/ui/html/testing'
 import { it } from '@effect/vitest'
 import { Effect } from 'effect'
 import { OpenUI, OpenUIEvents } from 'effect-ui-openui'
@@ -273,7 +276,7 @@ npm run dev
 
 ## Playground
 
-[`playground/`](./playground) is the deployed demo: a syntax-highlighted editor, the rendered output, and a highlighted action log. Its 36 components follow [Nuxt UI](https://ui.nuxt.com)'s names and its `color`/`variant`/`size` props: Button, Badge, Alert, Avatar, User, Card, Tabs, Table, Accordion, Stepper, Timeline, Progress, Input, Select, Checkbox, Switch, RadioGroup, Slider, and more. The presets show them working: a gallery, a settings form, a todo list, a kanban board with drag and drop, and a dashboard. The todo list and the board read and write a mock backend through `Query()` and `Mutation()` ([`playground/src/tools.ts`](./playground/src/tools.ts)).
+[`playground/`](./playground) is the deployed demo: a syntax-highlighted editor, the rendered output, and a highlighted action log. Its 44 components follow [Nuxt UI](https://ui.nuxt.com)'s names and its `color`/`variant`/`size` props: Button, Badge, Alert, Avatar, User, Card, Tabs, Table, Accordion, Stepper, Timeline, Progress, Input, Select, Checkbox, Switch, RadioGroup, Slider, and more. The presets show them working: a gallery, a settings form, a todo list, a kanban board with drag and drop, a dashboard, a Three.js scene driven by ordinary form controls, and a 3D world where every object (`Box3D`, `Sphere3D`, `Label3D`, …) is its own component, placed at `[x, y, z]` inside a `World3D` (`Scene3D`, in [`playground/src/components/scene3d.ts`](./playground/src/components/scene3d.ts), an Effect UI mount that lazy-loads Three.js). The todo list and the board read and write a mock backend through `Query()` and `Mutation()` ([`playground/src/tools.ts`](./playground/src/tools.ts)).
 
 The playground also exposes [WebMCP](https://github.com/webmachinelearning/webmcp) tools on `navigator.modelContext`, so an AI agent running in the browser can build a layout itself. The header badge shows whether WebMCP is available. You need a browser with WebMCP enabled, or a WebMCP extension or polyfill.
 

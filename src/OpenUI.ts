@@ -5,8 +5,8 @@ import {
   type ActionEvent,
   type ActionPlan,
 } from '@openuidev/lang-core'
-import { Command, Component, Subscription, type View } from '@effect/ui'
-import { Html } from '@effect/ui/html'
+import { Command, Component, Subscription, type View } from 'effect/ui'
+import { Html } from 'effect/ui/html'
 import { Layer, Stream } from 'effect'
 import type { RenderResult } from './library.js'
 import {
