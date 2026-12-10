@@ -2,6 +2,10 @@
 
 [Effect UI](https://ui.effect.website) bindings for [OpenUI Lang](https://openui.com/docs/openui-lang): define components, generate a system prompt, and render streamed, model-generated UI as an Effect UI component.
 
+[![A 3D bar chart and floating shapes in the playground, each object its own OpenUI component. Click to watch the 2-minute demo.](./docs/demo-poster.jpg)](./docs/demo.mp4)
+
+**[Watch the 2-minute demo](./docs/demo.mp4)**: a response streaming in statement by statement, two-way `$variables`, `Query()` and `Mutation()`, drag and drop, and Three.js scenes, including a 3D world where every object is a component.
+
 Effect UI (`effect/ui`, part of `effect` since 4.2) continues the work of [Foldkit](https://foldkit.dev) 0.x, which this package targeted until now, as `foldkit-openui`. It is the Effect UI counterpart to [`@openuidev/vue-lang`](https://www.npmjs.com/package/@openuidev/vue-lang) and [`@openuidev/react-lang`](https://www.npmjs.com/package/@openuidev/react-lang). OpenUI Lang's parser and runtime do the real work, and this package is the framework binding. See [Architecture](#architecture) for what differs and why, and [Migrating from Foldkit 0.x](#migrating-from-foldkit-0x) if you used an earlier version.
 
 ## Install
